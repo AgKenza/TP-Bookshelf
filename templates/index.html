@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Ma Bibliothèque</h1>
+
+<section>
+    <form method="GET" action="/" style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <input type="text" name="q" placeholder="Titre..." value="{{ current_query }}">
+        
+        <select name="author">
+            <option value="">Tous les auteurs</option>
+            {% for author in authors %}
+                <option value="{{ author }}" {% if author == current_author %}selected{% endif %}>
+                    {{ author }}
+                </option>
+            {% endfor %}
+        </select>
+        
+        <button type="submit">Filtrer</button>
+        <a href="/" class="secondary">Réinitialiser</a>
+    </form>
+</section>
+
+<table>
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Année</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>
+                <a href="/book/{{ book.id }}">Voir</a> |
+                <a href="/book/edit/{{ book.id }}">Modifier</a> |
+                <form action="/book/delete/{{ book.id }}" method="POST" style="display:inline;" onsubmit="return confirm('Supprimer ce livre ?');">
+                    <button type="submit" style="background:red; border:none; color:white; padding: 2px 5px; cursor:pointer;">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        {% if page > 1 %}
+            <a href="/?page={{ page - 1 }}&q={{ current_query }}&author={{ current_author }}">« Précédent</a>
+        {% endif %}
+    </div>
+
+    <span>Page <strong>{{ page }}</strong> sur {{ total_pages }}</span>
+
+    <div>
+        {% if page < total_pages %}
+            <a href="/?page={{ page + 1 }}&q={{ current_query }}&author={{ current_author }}">Suivant »</a>
+        {% endif %}
+    </div>
+</div>
+
+<hr>
+<a href="/add" class="button">➕ Ajouter un nouveau livre</a>
+
+{% endblock %}

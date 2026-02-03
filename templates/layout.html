@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>BookShelf Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+</head>
+<body class="container">
+    <nav>
+    <ul><li><strong>📚 BookShelf Pro</strong></li></ul>
+    <ul>
+        <li><a href="/">Accueil</a></li>
+        
+        {# SI l'utilisateur est connecté (présent dans la session) #}
+        {% if session.get('user') %}
+            <li><mark>Utilisateur : {{ session['user'] }}</mark></li>
+            <li><a href="/logout" class="outline">Déconnexion</a></li>
+        
+        {# SINON, on affiche le bouton de connexion #}
+        {% else %}
+            <li><a href="/login">Connexion</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" style="padding: 1rem; margin-bottom: 1rem; background: #eee; border: 1px solid #ccc; border-radius: 5px;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+{% block content %}{% endblock %}
+    </main>
+</body>
+</html>
